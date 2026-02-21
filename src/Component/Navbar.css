@@ -1,0 +1,2 @@
+/* CSS files are no longer needed for Navbar styling as we use Tailwind classes directly in the component. */
+/* Keeping file empty to avoid import errors if referred elsewhere, though redundant imports should be removed. */

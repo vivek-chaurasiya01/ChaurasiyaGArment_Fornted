@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ff4757;
+  --color-dark: #1e272e;
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+  --animate-zoom-in: zoomIn 20s linear infinite;
+  --animate-slide-in-right: slideInRight 0.8s ease-out forwards;
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes zoomIn {
+    from {
+      transform: scale(1);
+    }
+
+    to {
+      transform: scale(1.15);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+/* Custom base styles */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f9fa;
+  color: #1e272e;
+}
+
+.main-content {
+  padding-top: 108px;
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Slider Custom Animations Trigger on Active Slide */
+.swiper-slide-active .animate-title {
+  animation: slideInRight 0.8s 0.2s ease-out forwards;
+  opacity: 0;
+  /* meaningful initial state */
+}
+
+.swiper-slide-active .animate-subtitle {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.swiper-slide-active .animate-button {
+  animation: fadeInUp 0.8s 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.swiper-slide-active .animate-zoom {
+  animation: zoomIn 20s linear infinite;
+}
